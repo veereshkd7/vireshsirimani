@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #0b0b0d;
+  color: #f5f5f7;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #f25c19;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #232329;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f25c19;
+}
+
+/* Faint engineering grid overlay used behind the Hero */
+.engineering-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 50%, transparent 100%);
+}
+
+/* Note: scroll-reveal fade/slide is handled by inline styles in Reveal.jsx,
+   driven by an IntersectionObserver — no CSS class needed here. */
+
+/* nav link underline that grows in on hover */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 0%;
+  background: #f25c19;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Work-card visual panel: muted icon shifts to accent + slight zoom on hover */
+.project-card .project-visual-icon {
+  transition: color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card:hover .project-visual-icon {
+  color: #f25c19;
+  transform: scale(1.08);
+}
+
+/* Printable CV — hide everything except the CV panel when printing */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #cv-print-area,
+  #cv-print-area * {
+    visibility: visible;
+  }
+  #cv-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  #cv-print-area .print-dark-text {
+    color: #111111 !important;
+  }
+  #cv-print-area .print-muted-text {
+    color: #444444 !important;
+  }
+  #cv-print-area .print-accent {
+    color: #d9480f !important;
+  }
+  #cv-print-area .print-border {
+    border-color: #dddddd !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
