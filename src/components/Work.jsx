@@ -36,8 +36,27 @@ export default function Work({ onOpenProject }) {
                   }
                 }}
               >
-                <div className="aspect-[16/10] w-full bg-obsidian border-b border-hairline flex items-center justify-center">
-                  <Icon size={56} strokeWidth={1} className="project-visual-icon text-muted" />
+                <div className="relative aspect-[16/10] w-full bg-obsidian border-b border-hairline flex items-center justify-center overflow-hidden">
+                  {/* faint dot-grid texture */}
+                  <div
+                    className="absolute inset-0 opacity-50"
+                    style={{
+                      backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
+                      backgroundSize: "18px 18px",
+                    }}
+                  />
+                  {/* oversized watermark number, bleeding off the corner */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-6 -right-3 font-display text-ink/[0.05] leading-none select-none pointer-events-none"
+                    style={{ fontSize: "9rem" }}
+                  >
+                    {w.num}
+                  </span>
+                  {/* icon in a ring badge */}
+                  <div className="relative w-20 h-20 rounded-full border border-hairline flex items-center justify-center bg-surface/60 transition-colors duration-300 group-hover:border-accent/50">
+                    <Icon size={32} strokeWidth={1.25} className="project-visual-icon text-muted" />
+                  </div>
                 </div>
 
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">

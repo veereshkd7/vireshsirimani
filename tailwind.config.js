@@ -10,7 +10,7 @@ export default {
         accent: "#F25C19",
         accentHover: "#FF6D2B",
         ink: "#F5F5F7",
-        muted: "#9A9AA6",
+        muted: "#B7B9C2",
         hairline: "rgba(255, 255, 255, 0.08)",
       },
       fontFamily: {
